@@ -38,8 +38,20 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'rest_framework',
-    'partidos'
+    'rest_framework.authtoken',
+    'partidos',
+    'usuarios',
 ]
+
+REST_FRAMEWORK = {
+    # Formas en que la API reconoce quién hace cada petición:
+    # con el token de la cabecera "Authorization: Token ..." (lo que usará React)
+    # o con la sesión del admin (para probar desde el navegador).
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework.authentication.TokenAuthentication',
+        'rest_framework.authentication.SessionAuthentication',
+    ],
+}
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
