@@ -47,7 +47,8 @@ class CampoDetailAPIView(APIView):
 
 
 class PartidoListAPIView(APIView):
-    """Lista de los partidos de hoy en adelante, que se puede filtrar por fecha y por zona."""
+    """Lista de los partidos de hoy en adelante, que se puede filtrar por fecha y por zona,
+    y creación de partidos nuevos."""
 
     def get(self, request):
         """Responde a GET /api/partidos/ y admite los filtros ?fecha=AAAA-MM-DD y ?zona=."""
@@ -71,6 +72,20 @@ class PartidoListAPIView(APIView):
 
         serializer = PartidoSerializer(partidos, many=True)
         return Response(serializer.data)
+
+    def post(self, request):
+        """Responde a POST /api/partidos/: crea un partido cuyo creador es el usuario que ha iniciado sesión."""
+        if not request.user.is_authenticated:
+            return Response(
+                {"error": "Tienes que iniciar sesión para crear un partido"},
+                status=status.HTTP_401_UNAUTHORIZED,
+            )
+
+        serializer = PartidoSerializer(data=request.data)
+        if serializer.is_valid():
+            serializer.save(creador=request.user)
+            return Response(serializer.data, status=status.HTTP_201_CREATED)
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
 
 class PartidoDetailAPIView(APIView):
