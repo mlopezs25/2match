@@ -73,7 +73,66 @@
   color: #b00020;
 }
 
-.estado-api {
+/* Filtros de la lista de partidos */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.filtros input,
+.filtros select {
+  display: block;
+  box-sizing: border-box;
+  min-width: 160px;
+  height: 36px;
+  margin-top: 4px;
+  padding: 6px 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background-color: white;
+  font: inherit;
+}
+
+.filtros button {
+  height: 36px;
+  padding: 6px 12px;
+  border: 1px solid #1f7a3f;
+  border-radius: 4px;
+  background: none;
+  color: #1f7a3f;
+  cursor: pointer;
+}
+
+/* Lista de partidos */
+.lista-partidos {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.tarjeta {
+  padding: 16px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.tarjeta h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+}
+
+.tarjeta p {
+  margin: 4px 0;
+}
+
+.tarjeta a {
+  color: #1f7a3f;
+}
+
+.creador {
   color: #666;
   font-size: 14px;
 }

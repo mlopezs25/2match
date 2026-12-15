@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import './App.css';
 import Layout from './components/Layout';
-import Inicio from './pages/Inicio';
+import Partidos from './pages/Partidos';
 import Login from './pages/Login';
 import NoEncontrada from './pages/NoEncontrada';
 
@@ -15,7 +15,7 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Layout usuario={usuario} setUsuario={setUsuario} />}>
-          <Route index element={<Inicio />} />
+          <Route index element={<Partidos />} />
           <Route path="login" element={<Login setUsuario={setUsuario} />} />
           <Route path="*" element={<NoEncontrada />} />
         </Route>
