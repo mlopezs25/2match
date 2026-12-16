@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" font-family="Segoe UI, Arial, sans-serif">
+<title>2match · Arquitectura</title>
+<defs><marker id="f" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" fill="#4b5563"/></marker></defs>
+<rect width="1200" height="560" fill="#ffffff"/>
+<text x="40" y="44" font-size="24" fill="#111827" font-weight="bold" text-anchor="start">Arquitectura de 2match</text>
+<text x="40" y="68" font-size="14" fill="#6b7280" font-weight="normal" text-anchor="start">Cliente-servidor en tres capas: React, API de Django y SQLite</text>
+<circle cx="85" cy="200" r="13" fill="#e5e7eb" stroke="#4b5563" stroke-width="1.5"/>
+<path d="M62,242 a23,24 0 0 1 46,0 z" fill="#e5e7eb" stroke="#4b5563" stroke-width="1.5"/>
+<text x="85" y="262" font-size="14" fill="#111827" font-weight="bold" text-anchor="middle">Jugador</text>
+<circle cx="85" cy="370" r="13" fill="#e5e7eb" stroke="#4b5563" stroke-width="1.5"/>
+<path d="M62,412 a23,24 0 0 1 46,0 z" fill="#e5e7eb" stroke="#4b5563" stroke-width="1.5"/>
+<text x="85" y="432" font-size="14" fill="#111827" font-weight="bold" text-anchor="middle">Administrador</text>
+<rect x="190" y="110" width="290" height="400" rx="10" fill="#e9eff7" stroke="#4a6890" stroke-width="1.5" />
+<text x="206" y="138" font-size="17" fill="#1e3a5f" font-weight="bold" text-anchor="start">Navegador: React</text>
+<text x="206" y="157" font-size="12.5" fill="#1e3a5f" font-weight="normal" text-anchor="start">localhost:3000</text>
+<rect x="210" y="172" width="250" height="50" rx="6" fill="#ffffff" stroke="#4a6890" stroke-width="1.5" />
+<text x="222" y="193" font-size="14" fill="#111827" font-weight="bold" text-anchor="start">App</text>
+<text x="222" y="211" font-size="12" fill="#6b7280" font-weight="normal" text-anchor="start">rutas y usuario con sesión</text>
+<rect x="210" y="236" width="250" height="50" rx="6" fill="#ffffff" stroke="#4a6890" stroke-width="1.5" />
+<text x="222" y="257" font-size="14" fill="#111827" font-weight="bold" text-anchor="start">Layout</text>
+<text x="222" y="275" font-size="12" fill="#6b7280" font-weight="normal" text-anchor="start">cabecera y cerrar sesión</text>
+<rect x="210" y="300" width="250" height="50" rx="6" fill="#ffffff" stroke="#4a6890" stroke-width="1.5" />
+<text x="222" y="321" font-size="14" fill="#111827" font-weight="bold" text-anchor="start">Partidos → TarjetaPartido</text>
+<text x="222" y="339" font-size="12" fill="#6b7280" font-weight="normal" text-anchor="start">filtros y lista</text>
+<rect x="210" y="364" width="250" height="50" rx="6" fill="#ffffff" stroke="#4a6890" stroke-width="1.5" />
+<text x="222" y="385" font-size="14" fill="#111827" font-weight="bold" text-anchor="start">Login</text>
+<text x="222" y="403" font-size="12" fill="#6b7280" font-weight="normal" text-anchor="start">formulario de acceso</text>
+<rect x="210" y="428" width="250" height="50" rx="6" fill="#ffffff" stroke="#4a6890" stroke-width="1.5" />
+<text x="222" y="449" font-size="14" fill="#111827" font-weight="bold" text-anchor="start">api.js</text>
+<text x="222" y="467" font-size="12" fill="#6b7280" font-weight="normal" text-anchor="start">dirección de la API y token</text>
+<rect x="650" y="110" width="290" height="400" rx="10" fill="#e6f3ea" stroke="#2f7a4f" stroke-width="1.5" />
+<text x="666" y="138" font-size="17" fill="#14532d" font-weight="bold" text-anchor="start">Servidor: API de Django</text>
+<text x="666" y="157" font-size="12.5" fill="#14532d" font-weight="normal" text-anchor="start">localhost:8000 · /api/ y /admin/</text>
+<rect x="670" y="172" width="250" height="50" rx="6" fill="#ffffff" stroke="#2f7a4f" stroke-width="1.5" />
+<text x="682" y="193" font-size="14" fill="#111827" font-weight="bold" text-anchor="start">urls.py</text>
+<text x="682" y="211" font-size="12" fill="#6b7280" font-weight="normal" text-anchor="start">qué vista atiende cada dirección</text>
+<line x1="795" y1="224" x2="795" y2="251" stroke="#4b5563" stroke-width="1.6" marker-end="url(#f)"/>
+<rect x="670" y="254" width="250" height="50" rx="6" fill="#ffffff" stroke="#2f7a4f" stroke-width="1.5" />
+<text x="682" y="275" font-size="14" fill="#111827" font-weight="bold" text-anchor="start">views.py</text>
+<text x="682" y="293" font-size="12" fill="#6b7280" font-weight="normal" text-anchor="start">comprueba la sesión y responde</text>
+<line x1="795" y1="306" x2="795" y2="333" stroke="#4b5563" stroke-width="1.6" marker-end="url(#f)" marker-start="url(#f)"/>
+<rect x="670" y="336" width="250" height="50" rx="6" fill="#ffffff" stroke="#2f7a4f" stroke-width="1.5" />
+<text x="682" y="357" font-size="14" fill="#111827" font-weight="bold" text-anchor="start">serializers.py</text>
+<text x="682" y="375" font-size="12" fill="#6b7280" font-weight="normal" text-anchor="start">valida y convierte a JSON</text>
+<line x1="795" y1="388" x2="795" y2="415" stroke="#4b5563" stroke-width="1.6" marker-end="url(#f)" marker-start="url(#f)"/>
+<rect x="670" y="418" width="250" height="50" rx="6" fill="#ffffff" stroke="#2f7a4f" stroke-width="1.5" />
+<text x="682" y="439" font-size="14" fill="#111827" font-weight="bold" text-anchor="start">models.py</text>
+<text x="682" y="457" font-size="12" fill="#6b7280" font-weight="normal" text-anchor="start">tablas como clases de Python</text>
+<text x="795" y="492" font-size="12.5" fill="#14532d" font-weight="normal" text-anchor="middle">apps: partidos y usuarios</text>
+<path d="M1040,395 v80 a60,16 0 0 0 120,0 v-80" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<ellipse cx="1100" cy="395" rx="60" ry="16" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="1100" y="443" font-size="16" fill="#78350f" font-weight="bold" text-anchor="middle">SQLite</text>
+<text x="1100" y="462" font-size="12.5" fill="#78350f" font-weight="normal" text-anchor="middle">db.sqlite3</text>
+<line x1="120" y1="215" x2="186" y2="215" stroke="#4b5563" stroke-width="1.6" marker-end="url(#f)"/>
+<line x1="120" y1="385" x2="186" y2="385" stroke="#4b5563" stroke-width="1.6" marker-end="url(#f)"/>
+<line x1="484" y1="250" x2="646" y2="250" stroke="#4b5563" stroke-width="1.6" marker-end="url(#f)"/>
+<text x="565" y="222" font-size="13" fill="#111827" font-weight="bold" text-anchor="middle">Petición HTTP</text>
+<text x="565" y="240" font-size="12" fill="#6b7280" font-weight="normal" text-anchor="middle">GET, POST, DELETE</text>
+<line x1="646" y1="330" x2="484" y2="330" stroke="#4b5563" stroke-width="1.6" marker-end="url(#f)"/>
+<text x="565" y="320" font-size="13" fill="#111827" font-weight="bold" text-anchor="middle">Respuesta JSON</text>
+<text x="565" y="350" font-size="12" fill="#6b7280" font-weight="normal" text-anchor="middle">200, 201, 400, 401…</text>
+<line x1="924" y1="443" x2="1036" y2="443" stroke="#4b5563" stroke-width="1.6" marker-end="url(#f)" marker-start="url(#f)"/>
+<text x="980" y="432" font-size="13" fill="#111827" font-weight="bold" text-anchor="middle">SQL</text>
+<path d="M85,440 V535 H795 V514" fill="none" stroke="#4b5563" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#f)"/>
+<rect x="330" y="524" width="290" height="22" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5" />
+<text x="475" y="540" font-size="13" fill="#111827" font-weight="normal" text-anchor="middle">el administrador entra también en /admin/</text>
+</svg>
