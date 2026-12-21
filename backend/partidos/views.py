@@ -5,7 +5,7 @@ from rest_framework import status
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from .models import Campo, Partido
+from .models import Campo, Inscripcion, Partido
 from .serializers import CampoSerializer, PartidoSerializer
 
 
@@ -100,3 +100,51 @@ class PartidoDetailAPIView(APIView):
 
         serializer = PartidoSerializer(partido)
         return Response(serializer.data)
+
+
+class InscripcionAPIView(APIView):
+    """Apuntarse a un partido y desapuntarse."""
+
+    def post(self, request, pk):
+        """Responde a POST /api/partidos/<id>/inscripciones/: apunta al usuario que ha iniciado sesión.
+        Da un 409 si el partido ya ha empezado, si ya estaba apuntado o si no quedan plazas."""
+        if not request.user.is_authenticated:
+            return Response(
+                {"error": "Tienes que iniciar sesión para apuntarte"},
+                status=status.HTTP_401_UNAUTHORIZED,
+            )
+
+        try:
+            partido = Partido.objects.get(pk=pk)
+        except Partido.DoesNotExist:
+            return Response({"error": "Partido no encontrado"}, status=status.HTTP_404_NOT_FOUND)
+
+        if partido.ha_empezado():
+            return Response({"error": "El partido ya ha empezado"}, status=status.HTTP_409_CONFLICT)
+
+        if partido.inscripciones.filter(usuario=request.user).exists():
+            return Response({"error": "Ya estás apuntado a este partido"}, status=status.HTTP_409_CONFLICT)
+
+        if partido.plazas_libres() <= 0:
+            return Response({"error": "El partido está completo"}, status=status.HTTP_409_CONFLICT)
+
+        Inscripcion.objects.create(usuario=request.user, partido=partido)
+        # Se devuelve el partido con las plazas libres y los jugadores ya actualizados
+        return Response(PartidoSerializer(partido).data, status=status.HTTP_201_CREATED)
+
+    def delete(self, request, pk):
+        """Responde a DELETE /api/partidos/<id>/inscripciones/: borra la inscripción del usuario
+        que ha iniciado sesión, o da un 404 si no estaba apuntado."""
+        if not request.user.is_authenticated:
+            return Response(
+                {"error": "Tienes que iniciar sesión para desapuntarte"},
+                status=status.HTTP_401_UNAUTHORIZED,
+            )
+
+        try:
+            inscripcion = Inscripcion.objects.get(partido=pk, usuario=request.user)
+        except Inscripcion.DoesNotExist:
+            return Response({"error": "No estás apuntado a este partido"}, status=status.HTTP_404_NOT_FOUND)
+
+        inscripcion.delete()
+        return Response(status=status.HTTP_204_NO_CONTENT)

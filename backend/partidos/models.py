@@ -1,5 +1,8 @@
+from datetime import datetime
+
 from django.db import models
 from django.contrib.auth.models import User
+from django.utils import timezone
 
 
 class Campo(models.Model):
@@ -35,3 +38,31 @@ class Partido(models.Model):
 
     def __str__(self):
         return f"Fútbol {self.tipo} en {self.campo.nombre} ({self.fecha} {self.hora})"
+
+    def plazas_libres(self):
+        """Plazas que quedan. No se guardan: se calculan con las inscripciones que hay."""
+        return self.plazas - self.inscripciones.count()
+
+    def ha_empezado(self):
+        """Dice si la fecha y la hora del partido ya han pasado."""
+        momento = timezone.make_aware(datetime.combine(self.fecha, self.hora))
+        return momento <= timezone.now()
+
+
+class Inscripcion(models.Model):
+    """Jugador apuntado a un partido."""
+
+    usuario = models.ForeignKey(User, on_delete=models.CASCADE, related_name="inscripciones")
+    partido = models.ForeignKey(Partido, on_delete=models.CASCADE, related_name="inscripciones")
+    fecha_inscripcion = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        verbose_name_plural = "inscripciones"
+        ordering = ["fecha_inscripcion"]
+        constraints = [
+            # Un usuario no puede estar dos veces en el mismo partido
+            models.UniqueConstraint(fields=["usuario", "partido"], name="inscripcion_unica"),
+        ]
+
+    def __str__(self):
+        return f"{self.usuario.username} en {self.partido}"

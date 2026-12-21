@@ -6,7 +6,7 @@ Proyecto de Fin de Ciclo del CFGS Desarrollo de Aplicaciones Web, curso 2026/27.
 
 ## Estado
 
-Entrega parcial, diciembre de 2026.
+En desarrollo para la entrega final, enero de 2027.
 
 | Funcionalidad | API | Web |
 | --- | --- | --- |
@@ -14,7 +14,7 @@ Entrega parcial, diciembre de 2026.
 | Iniciar y cerrar sesión | Hecho | Hecho |
 | Crear un partido | Hecho | Pendiente |
 | Buscar partidos con filtros | Hecho | Hecho |
-| Apuntarse y desapuntarse | Pendiente | Pendiente |
+| Apuntarse y desapuntarse | Hecho | Pendiente |
 | Mis partidos | Pendiente | Pendiente |
 | Panel de administración | Pendiente | Pendiente |
 
@@ -84,7 +84,9 @@ La web se abre en http://localhost:3000.
 | GET | `/api/campos/<id>/` | Datos de un campo | No |
 | GET | `/api/partidos/?fecha=&zona=` | Lista los partidos de hoy en adelante | No |
 | POST | `/api/partidos/` | Crea un partido | Sí |
-| GET | `/api/partidos/<id>/` | Datos de un partido | No |
+| GET | `/api/partidos/<id>/` | Datos de un partido y sus jugadores | No |
+| POST | `/api/partidos/<id>/inscripciones/` | Apunta al usuario a un partido | Sí |
+| DELETE | `/api/partidos/<id>/inscripciones/` | Desapunta al usuario de un partido | Sí |
 
 El token se envía en la cabecera `Authorization: Token <clave>`.
 
@@ -93,7 +95,7 @@ El token se envía en la cabecera `Authorization: Token <clave>`.
 ```
 backend/
   config/      ajustes y direcciones del proyecto Django
-  partidos/    campos y partidos
+  partidos/    campos, partidos e inscripciones
   usuarios/    registro e inicio de sesión
 frontend/
   src/pages/       páginas de la web
