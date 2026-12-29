@@ -4,7 +4,7 @@ import { API } from '../api';
 import TarjetaPartido from '../components/TarjetaPartido';
 
 // Página de inicio: los partidos de hoy en adelante, con filtros por fecha y por zona
-function Partidos() {
+function Partidos({ usuario }) {
   const [partidos, setPartidos] = useState([]);
   const [zonas, setZonas] = useState([]);
   const [fecha, setFecha] = useState('');
@@ -42,6 +42,11 @@ function Partidos() {
         setCargando(false);
       });
   }, [fecha, zona]);
+
+  // Cambia en la lista solo el partido en el que el usuario se ha apuntado o desapuntado
+  const cambiarPartido = (nuevo) => {
+    setPartidos((actuales) => actuales.map((p) => (p.id === nuevo.id ? nuevo : p)));
+  };
 
   const quitarFiltros = () => {
     setFecha('');
@@ -83,7 +88,12 @@ function Partidos() {
       {!cargando && !error && (
         <div className="lista-partidos">
           {partidos.map((partido) => (
-            <TarjetaPartido key={partido.id} partido={partido} />
+            <TarjetaPartido
+              key={partido.id}
+              partido={partido}
+              usuario={usuario}
+              alCambiar={cambiarPartido}
+            />
           ))}
         </div>
       )}

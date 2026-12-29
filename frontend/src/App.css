@@ -136,3 +136,31 @@
   color: #666;
   font-size: 14px;
 }
+
+/* Botón para apuntarse o desapuntarse */
+.inscripcion {
+  margin-top: 12px;
+}
+
+.inscripcion button {
+  padding: 8px 16px;
+  border: 1px solid #1f7a3f;
+  border-radius: 4px;
+  background-color: #1f7a3f;
+  color: white;
+  cursor: pointer;
+}
+
+.inscripcion .desapuntarse {
+  background: none;
+  color: #1f7a3f;
+}
+
+.inscripcion button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.inscripcion span {
+  color: #666;
+}

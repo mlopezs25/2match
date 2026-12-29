@@ -14,7 +14,7 @@ En desarrollo para la entrega final, enero de 2027.
 | Iniciar y cerrar sesión | Hecho | Hecho |
 | Crear un partido | Hecho | Pendiente |
 | Buscar partidos con filtros | Hecho | Hecho |
-| Apuntarse y desapuntarse | Hecho | Pendiente |
+| Apuntarse y desapuntarse | Hecho | Hecho |
 | Mis partidos | Pendiente | Pendiente |
 | Panel de administración | Pendiente | Pendiente |
 
@@ -71,6 +71,7 @@ La web se abre en http://localhost:3000.
 2. Crear varios campos, con su zona y su enlace de Google Maps, y varios partidos de hoy en adelante. Los partidos de días pasados no se muestran.
 3. Abrir http://localhost:3000 para ver los partidos y filtrarlos por fecha y por zona.
 4. Pulsar «Iniciar sesión» para entrar con un usuario.
+5. Pulsar «Apuntarse» en un partido con plazas libres. El mismo botón sirve después para desapuntarse.
 
 ## Endpoints
 
