@@ -15,7 +15,7 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Layout usuario={usuario} setUsuario={setUsuario} />}>
-          <Route index element={<Partidos />} />
+          <Route index element={<Partidos usuario={usuario} />} />
           <Route path="login" element={<Login setUsuario={setUsuario} />} />
           <Route path="*" element={<NoEncontrada />} />
         </Route>

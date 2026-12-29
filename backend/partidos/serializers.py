@@ -2,7 +2,7 @@ from datetime import datetime
 
 from django.utils import timezone
 from rest_framework import serializers
-from .models import Campo, Partido
+from .models import Campo, Inscripcion, Partido
 
 
 class CampoSerializer(serializers.ModelSerializer):
@@ -13,12 +13,24 @@ class CampoSerializer(serializers.ModelSerializer):
         fields = ['id', 'nombre', 'direccion', 'zona', 'enlace_maps']
 
 
+class JugadorSerializer(serializers.ModelSerializer):
+    """Convierte una inscripción en JSON, solo con el jugador que se ha apuntado."""
+
+    usuario_nombre = serializers.CharField(source='usuario.username', read_only=True)
+
+    class Meta:
+        model = Inscripcion
+        fields = ['usuario', 'usuario_nombre']
+
+
 class PartidoSerializer(serializers.ModelSerializer):
-    """Convierte un partido en JSON, con los datos de su campo y el nombre de su creador,
-    y valida los datos de un partido nuevo."""
+    """Convierte un partido en JSON, con los datos de su campo, el nombre de su creador
+    y los jugadores apuntados, y valida los datos de un partido nuevo."""
 
     campo_detalle = CampoSerializer(source='campo', read_only=True)
     creador_nombre = serializers.CharField(source='creador.username', read_only=True)
+    plazas_libres = serializers.IntegerField(read_only=True)
+    jugadores = JugadorSerializer(source='inscripciones', many=True, read_only=True)
 
     class Meta:
         model = Partido
@@ -32,6 +44,8 @@ class PartidoSerializer(serializers.ModelSerializer):
             'hora',
             'tipo',
             'plazas',
+            'plazas_libres',
+            'jugadores',
         ]
         extra_kwargs = {
             # El creador no lo manda el cliente: lo pone la vista con el usuario que ha iniciado sesión
