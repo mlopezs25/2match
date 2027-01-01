@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import axios from 'axios';
-import { API } from '../api';
+import { API, guardarSesion } from '../api';
 
 function Login({ setUsuario }) {
   const [username, setUsername] = useState('');
@@ -17,9 +17,7 @@ function Login({ setUsuario }) {
       .post(`${API}/sesion/`, { username, password })
       .then((res) => {
         // Se guardan el token (para las siguientes peticiones) y los datos del usuario
-        sessionStorage.setItem('token', res.data.token);
-        sessionStorage.setItem('usuario', res.data.usuario);
-        sessionStorage.setItem('es_admin', res.data.es_admin);
+        guardarSesion(res.data);
         setUsuario(res.data.usuario);
         navigate('/');
       })
@@ -59,6 +57,9 @@ function Login({ setUsuario }) {
         {error && <p className="error">{error}</p>}
         <button type="submit">Entrar</button>
       </form>
+      <p>
+        ¿No tienes cuenta? <Link to="/registro">Regístrate</Link>
+      </p>
     </div>
   );
 }

@@ -40,7 +40,7 @@
   padding: 24px;
 }
 
-/* Formularios (login) */
+/* Formularios (login, registro y crear partido) */
 .formulario {
   max-width: 360px;
 }
@@ -50,7 +50,8 @@
   margin-bottom: 12px;
 }
 
-.formulario input {
+.formulario input,
+.formulario select {
   display: block;
   width: 100%;
   box-sizing: border-box;
@@ -58,6 +59,17 @@
   padding: 8px;
   border: 1px solid #ccc;
   border-radius: 4px;
+  background-color: white;
+  font: inherit;
+}
+
+.formulario button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.formulario a {
+  color: #1f7a3f;
 }
 
 .formulario button {

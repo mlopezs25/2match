@@ -6,3 +6,10 @@ export const API = 'http://localhost:8000/api';
 export function cabecerasConToken() {
   return { Authorization: 'Token ' + sessionStorage.getItem('token') };
 }
+
+// Guarda en el navegador lo que devuelve la API al iniciar sesión o al registrarse
+export function guardarSesion(datos) {
+  sessionStorage.setItem('token', datos.token);
+  sessionStorage.setItem('usuario', datos.usuario);
+  sessionStorage.setItem('es_admin', datos.es_admin);
+}
