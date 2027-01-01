@@ -10,9 +10,9 @@ En desarrollo para la entrega final, enero de 2027.
 
 | Funcionalidad | API | Web |
 | --- | --- | --- |
-| Registro | Hecho | Pendiente |
+| Registro | Hecho | Hecho |
 | Iniciar y cerrar sesión | Hecho | Hecho |
-| Crear un partido | Hecho | Pendiente |
+| Crear un partido | Hecho | Hecho |
 | Buscar partidos con filtros | Hecho | Hecho |
 | Apuntarse y desapuntarse | Hecho | Hecho |
 | Mis partidos | Pendiente | Pendiente |
@@ -68,9 +68,9 @@ La web se abre en http://localhost:3000.
 ## Uso
 
 1. Entrar en http://localhost:8000/admin/ con el usuario administrador.
-2. Crear varios campos, con su zona y su enlace de Google Maps, y varios partidos de hoy en adelante. Los partidos de días pasados no se muestran.
-3. Abrir http://localhost:3000 para ver los partidos y filtrarlos por fecha y por zona.
-4. Pulsar «Iniciar sesión» para entrar con un usuario.
+2. Crear varios campos, con su zona y su enlace de Google Maps.
+3. Abrir http://localhost:3000 y pulsar «Registrarse» para crear una cuenta, o «Iniciar sesión» si ya se tiene.
+4. Pulsar «Crear partido» para publicar uno. En la página de inicio salen los partidos de hoy en adelante, con filtros por fecha y por zona.
 5. Pulsar «Apuntarse» en un partido con plazas libres. El mismo botón sirve después para desapuntarse.
 
 ## Endpoints
@@ -100,7 +100,7 @@ backend/
   usuarios/    registro e inicio de sesión
 frontend/
   src/pages/       páginas de la web
-  src/components/  cabecera y tarjeta de partido
+  src/components/  cabecera, tarjeta de partido y errores de formulario
 docs/          diagramas
 ```
 
