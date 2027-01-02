@@ -32,6 +32,7 @@ function Layout({ usuario, setUsuario }) {
         <nav>
           {usuario ? (
             <div className="usuario">
+              <Link to="/mis-partidos">Mis partidos</Link>
               <Link to="/crear-partido">Crear partido</Link>
               <span>Hola, {usuario}</span>
               <button onClick={cerrarSesion}>Cerrar sesión</button>

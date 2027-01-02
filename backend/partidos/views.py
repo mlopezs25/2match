@@ -148,3 +148,23 @@ class InscripcionAPIView(APIView):
 
         inscripcion.delete()
         return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+class MisPartidosAPIView(APIView):
+    """Partidos del usuario que ha iniciado sesión."""
+
+    def get(self, request):
+        """Responde a GET /api/usuarios/yo/partidos/ con los partidos que ha creado y los partidos
+        en los que está apuntado. Incluye los ya jugados, y los más lejanos en el tiempo van primero."""
+        if not request.user.is_authenticated:
+            return Response(
+                {"error": "Tienes que iniciar sesión para ver tus partidos"},
+                status=status.HTTP_401_UNAUTHORIZED,
+            )
+
+        creados = Partido.objects.filter(creador=request.user).order_by('-fecha', '-hora')
+        apuntado = Partido.objects.filter(inscripciones__usuario=request.user).order_by('-fecha', '-hora')
+        return Response({
+            "creados": PartidoSerializer(creados, many=True).data,
+            "apuntado": PartidoSerializer(apuntado, many=True).data,
+        })

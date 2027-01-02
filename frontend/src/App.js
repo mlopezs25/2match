@@ -6,6 +6,7 @@ import Partidos from './pages/Partidos';
 import Login from './pages/Login';
 import Registro from './pages/Registro';
 import CrearPartido from './pages/CrearPartido';
+import MisPartidos from './pages/MisPartidos';
 import NoEncontrada from './pages/NoEncontrada';
 
 function App() {
@@ -21,6 +22,7 @@ function App() {
           <Route path="login" element={<Login setUsuario={setUsuario} />} />
           <Route path="registro" element={<Registro setUsuario={setUsuario} />} />
           <Route path="crear-partido" element={<CrearPartido usuario={usuario} />} />
+          <Route path="mis-partidos" element={<MisPartidos usuario={usuario} />} />
           <Route path="*" element={<NoEncontrada />} />
         </Route>
       </Routes>
