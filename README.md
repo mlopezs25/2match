@@ -15,7 +15,7 @@ En desarrollo para la entrega final, enero de 2027.
 | Crear un partido | Hecho | Hecho |
 | Buscar partidos con filtros | Hecho | Hecho |
 | Apuntarse y desapuntarse | Hecho | Hecho |
-| Mis partidos | Pendiente | Pendiente |
+| Mis partidos | Hecho | Hecho |
 | Panel de administración | Pendiente | Pendiente |
 
 Mientras no está el panel propio, los campos, los partidos y los usuarios se gestionan desde el administrador de Django.
@@ -72,6 +72,7 @@ La web se abre en http://localhost:3000.
 3. Abrir http://localhost:3000 y pulsar «Registrarse» para crear una cuenta, o «Iniciar sesión» si ya se tiene.
 4. Pulsar «Crear partido» para publicar uno. En la página de inicio salen los partidos de hoy en adelante, con filtros por fecha y por zona.
 5. Pulsar «Apuntarse» en un partido con plazas libres. El mismo botón sirve después para desapuntarse.
+6. En «Mis partidos» salen los partidos creados y en los que se está apuntado, también los ya jugados.
 
 ## Endpoints
 
@@ -88,6 +89,7 @@ La web se abre en http://localhost:3000.
 | GET | `/api/partidos/<id>/` | Datos de un partido y sus jugadores | No |
 | POST | `/api/partidos/<id>/inscripciones/` | Apunta al usuario a un partido | Sí |
 | DELETE | `/api/partidos/<id>/inscripciones/` | Desapunta al usuario de un partido | Sí |
+| GET | `/api/usuarios/yo/partidos/` | Partidos creados por el usuario y en los que está apuntado | Sí |
 
 El token se envía en la cabecera `Authorization: Token <clave>`.
 

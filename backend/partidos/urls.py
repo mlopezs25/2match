@@ -6,6 +6,7 @@ from .views import (
     PartidoListAPIView,
     PartidoDetailAPIView,
     InscripcionAPIView,
+    MisPartidosAPIView,
 )
 
 urlpatterns = [
@@ -15,4 +16,5 @@ urlpatterns = [
     path('partidos/', PartidoListAPIView.as_view()),
     path('partidos/<int:pk>/', PartidoDetailAPIView.as_view()),
     path('partidos/<int:pk>/inscripciones/', InscripcionAPIView.as_view()),
+    path('usuarios/yo/partidos/', MisPartidosAPIView.as_view()),
 ]
